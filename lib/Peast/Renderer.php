@@ -932,7 +932,11 @@ class Renderer
         //their child nodes
         $origNode = null;
         if (!is_array($node) &&
-            in_array($node->getType(), array("BlockStatement", "ClassBody"))) {
+            in_array($node->getType(), array("BlockStatement", "ClassBody")) &&
+            //If the only content of the program is a block that contains declarations
+            //render the entire block, so that they don't become global
+            ($parent->getType() !== "Program" ||
+             !$this->needsBrackets($parent, $node->getBody()))) {
             $origNode = $node;
             $node = $node->getBody();
         }
@@ -941,6 +945,10 @@ class Renderer
         //insertion rules
         if ($forceBrackets !== null) {
             $hasBrackets = $forceBrackets;
+        } elseif ($parent->getType() === "SwitchCase" && !$origNode) {
+            //Declarations that are not inside a block are visible to the other
+            //cases, so they can't be wrapped
+            $hasBrackets = false;
         } else {
             //Insert curly brackets if needed
             $hasBrackets = $this->needsBrackets($parent, $node);
@@ -1068,14 +1076,19 @@ class Renderer
     protected function needsBrackets($parent, $node)
     {
         $parentType = $parent->getType();
-        //The SwitchCase content needs brackets if it contains let or const declarations
-        $inSwitchCase = $parentType === "SwitchCase";
-        //Except for SwitchCase, brackets are needed if the formatter requires them or whenever
+        //The content of Program and SwitchCase is a list of statements, so it needs
+        //brackets only if it contains declarations
+        $inList = $parentType === "Program" || $parentType === "SwitchCase";
+        //In the other cases, brackets are needed if the formatter requires them or whenever
         //there are 0 or multiple nodes to render
-        if (!$inSwitchCase && ($this->renderOpts->awb || (is_array($node) && count($node) !== 1))) {
+        if (!$inList && ($this->renderOpts->awb || (is_array($node) && count($node) !== 1))) {
             return true;
         }
+        $ifFunction = null;
         if (!is_array($node)) {
+            if ($parentType === "IfStatement") {
+                $ifFunction = $node;
+            }
             $node = array($node);
         }
         //"using" and "await using" declarations must always be inside blocks
@@ -1087,12 +1100,12 @@ class Renderer
         $addBrackets = false;
         $optBracketNodes = array(
             "DoWhileStatement", "ForInStatement", "ForOfStatement",
-            "ForStatement", "WhileStatement", "WithStatement"
+            "ForStatement", "LabeledStatement", "WhileStatement", "WithStatement"
         );
-        //An IfStatement requires brackets if it contains let or const declarations and if it has the "else" part
+        //An IfStatement requires brackets if it contains declarations and if it has the "else" part
         //and contains another IfStatement with "else"
         $inIfWithElse = $parentType === "IfStatement" && $parent->getAlternate();
-        $checkFn = function ($n) use ($inIfWithElse, $optBracketNodes, &$addBrackets) {
+        $checkFn = function ($n) use ($inIfWithElse, $optBracketNodes, $ifFunction, &$addBrackets) {
             $type = $n->getType();
             if ($inIfWithElse && $type === "IfStatement") {
                 if (!$n->getAlternate()) {
@@ -1103,10 +1116,13 @@ class Renderer
                 if (count($n->getBody()) !== 1) {
                     return Traverser::DONT_TRAVERSE_CHILD_NODES;
                 }
-            } elseif ($inIfWithElse && $type === "LabeledStatement") {
-                if ($n->getBody()->getType() === "BlockStatement") {
-                    $addBrackets = true;
-                }
+            } elseif ($inIfWithElse && $type === "LabeledStatement" &&
+                $n->getBody()->getType() === "BlockStatement") {
+                $addBrackets = true;
+                return Traverser::DONT_TRAVERSE_CHILD_NODES;
+            } elseif ($type === "ClassDeclaration" || $type === "FunctionDeclaration") {
+                //"if(a)function b(){}" is valid without brackets
+                $addBrackets = $n !== $ifFunction;
                 return Traverser::DONT_TRAVERSE_CHILD_NODES;
             } elseif ($type === "VariableDeclaration") {
                 if (in_array($n->getKind(), array($n::KIND_LET, $n::KIND_CONST, $n::KIND_USING, $n::KIND_AWAIT_USING))) {

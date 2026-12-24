@@ -1,0 +1,190 @@
+{
+    "type": "Program",
+    "location": {
+        "start": {
+            "line": 1,
+            "column": 0,
+            "index": 0
+        },
+        "end": {
+            "line": 4,
+            "column": 1,
+            "index": 32
+        }
+    },
+    "leadingComments": [],
+    "trailingComments": [],
+    "body": [
+        {
+            "type": "BlockStatement",
+            "location": {
+                "start": {
+                    "line": 1,
+                    "column": 0,
+                    "index": 0
+                },
+                "end": {
+                    "line": 4,
+                    "column": 1,
+                    "index": 32
+                }
+            },
+            "leadingComments": [],
+            "trailingComments": [],
+            "body": [
+                {
+                    "type": "VariableDeclaration",
+                    "location": {
+                        "start": {
+                            "line": 2,
+                            "column": 4,
+                            "index": 6
+                        },
+                        "end": {
+                            "line": 2,
+                            "column": 14,
+                            "index": 16
+                        }
+                    },
+                    "leadingComments": [],
+                    "trailingComments": [],
+                    "declarations": [
+                        {
+                            "type": "VariableDeclarator",
+                            "location": {
+                                "start": {
+                                    "line": 2,
+                                    "column": 8,
+                                    "index": 10
+                                },
+                                "end": {
+                                    "line": 2,
+                                    "column": 13,
+                                    "index": 15
+                                }
+                            },
+                            "leadingComments": [],
+                            "trailingComments": [],
+                            "id": {
+                                "type": "Identifier",
+                                "location": {
+                                    "start": {
+                                        "line": 2,
+                                        "column": 8,
+                                        "index": 10
+                                    },
+                                    "end": {
+                                        "line": 2,
+                                        "column": 9,
+                                        "index": 11
+                                    }
+                                },
+                                "leadingComments": [],
+                                "trailingComments": [],
+                                "name": "a",
+                                "rawName": "a"
+                            },
+                            "init": {
+                                "type": "Literal",
+                                "location": {
+                                    "start": {
+                                        "line": 2,
+                                        "column": 12,
+                                        "index": 14
+                                    },
+                                    "end": {
+                                        "line": 2,
+                                        "column": 13,
+                                        "index": 15
+                                    }
+                                },
+                                "leadingComments": [],
+                                "trailingComments": [],
+                                "value": 1,
+                                "raw": "1",
+                                "format": "decimal"
+                            }
+                        }
+                    ],
+                    "kind": "let"
+                },
+                {
+                    "type": "ExpressionStatement",
+                    "location": {
+                        "start": {
+                            "line": 3,
+                            "column": 4,
+                            "index": 21
+                        },
+                        "end": {
+                            "line": 3,
+                            "column": 13,
+                            "index": 30
+                        }
+                    },
+                    "leadingComments": [],
+                    "trailingComments": [],
+                    "expression": {
+                        "type": "CallExpression",
+                        "location": {
+                            "start": {
+                                "line": 3,
+                                "column": 4,
+                                "index": 21
+                            },
+                            "end": {
+                                "line": 3,
+                                "column": 12,
+                                "index": 29
+                            }
+                        },
+                        "leadingComments": [],
+                        "trailingComments": [],
+                        "optional": false,
+                        "callee": {
+                            "type": "Identifier",
+                            "location": {
+                                "start": {
+                                    "line": 3,
+                                    "column": 4,
+                                    "index": 21
+                                },
+                                "end": {
+                                    "line": 3,
+                                    "column": 9,
+                                    "index": 26
+                                }
+                            },
+                            "leadingComments": [],
+                            "trailingComments": [],
+                            "name": "alert",
+                            "rawName": "alert"
+                        },
+                        "arguments": [
+                            {
+                                "type": "Identifier",
+                                "location": {
+                                    "start": {
+                                        "line": 3,
+                                        "column": 10,
+                                        "index": 27
+                                    },
+                                    "end": {
+                                        "line": 3,
+                                        "column": 11,
+                                        "index": 28
+                                    }
+                                },
+                                "leadingComments": [],
+                                "trailingComments": [],
+                                "name": "a",
+                                "rawName": "a"
+                            }
+                        ]
+                    }
+                }
+            ]
+        }
+    ],
+    "sourceType": "script"
+}
