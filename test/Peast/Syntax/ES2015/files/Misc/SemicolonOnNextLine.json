@@ -1,0 +1,333 @@
+{
+    "type": "Program",
+    "location": {
+        "start": {
+            "line": 1,
+            "column": 0,
+            "index": 0
+        },
+        "end": {
+            "line": 7,
+            "column": 1,
+            "index": 52
+        }
+    },
+    "leadingComments": [],
+    "trailingComments": [],
+    "body": [
+        {
+            "type": "IfStatement",
+            "location": {
+                "start": {
+                    "line": 1,
+                    "column": 0,
+                    "index": 0
+                },
+                "end": {
+                    "line": 3,
+                    "column": 1,
+                    "index": 22
+                }
+            },
+            "leadingComments": [],
+            "trailingComments": [],
+            "test": {
+                "type": "Identifier",
+                "location": {
+                    "start": {
+                        "line": 1,
+                        "column": 4,
+                        "index": 4
+                    },
+                    "end": {
+                        "line": 1,
+                        "column": 5,
+                        "index": 5
+                    }
+                },
+                "leadingComments": [],
+                "trailingComments": [],
+                "name": "a",
+                "rawName": "a"
+            },
+            "consequent": {
+                "type": "ExpressionStatement",
+                "location": {
+                    "start": {
+                        "line": 1,
+                        "column": 7,
+                        "index": 7
+                    },
+                    "end": {
+                        "line": 2,
+                        "column": 1,
+                        "index": 12
+                    }
+                },
+                "leadingComments": [],
+                "trailingComments": [],
+                "expression": {
+                    "type": "CallExpression",
+                    "location": {
+                        "start": {
+                            "line": 1,
+                            "column": 7,
+                            "index": 7
+                        },
+                        "end": {
+                            "line": 1,
+                            "column": 10,
+                            "index": 10
+                        }
+                    },
+                    "leadingComments": [],
+                    "trailingComments": [],
+                    "optional": false,
+                    "callee": {
+                        "type": "Identifier",
+                        "location": {
+                            "start": {
+                                "line": 1,
+                                "column": 7,
+                                "index": 7
+                            },
+                            "end": {
+                                "line": 1,
+                                "column": 8,
+                                "index": 8
+                            }
+                        },
+                        "leadingComments": [],
+                        "trailingComments": [],
+                        "name": "b",
+                        "rawName": "b"
+                    },
+                    "arguments": []
+                }
+            },
+            "alternate": {
+                "type": "ExpressionStatement",
+                "location": {
+                    "start": {
+                        "line": 2,
+                        "column": 6,
+                        "index": 17
+                    },
+                    "end": {
+                        "line": 3,
+                        "column": 1,
+                        "index": 22
+                    }
+                },
+                "leadingComments": [],
+                "trailingComments": [],
+                "expression": {
+                    "type": "CallExpression",
+                    "location": {
+                        "start": {
+                            "line": 2,
+                            "column": 6,
+                            "index": 17
+                        },
+                        "end": {
+                            "line": 2,
+                            "column": 9,
+                            "index": 20
+                        }
+                    },
+                    "leadingComments": [],
+                    "trailingComments": [],
+                    "optional": false,
+                    "callee": {
+                        "type": "Identifier",
+                        "location": {
+                            "start": {
+                                "line": 2,
+                                "column": 6,
+                                "index": 17
+                            },
+                            "end": {
+                                "line": 2,
+                                "column": 7,
+                                "index": 18
+                            }
+                        },
+                        "leadingComments": [],
+                        "trailingComments": [],
+                        "name": "c",
+                        "rawName": "c"
+                    },
+                    "arguments": []
+                }
+            }
+        },
+        {
+            "type": "DoWhileStatement",
+            "location": {
+                "start": {
+                    "line": 4,
+                    "column": 0,
+                    "index": 23
+                },
+                "end": {
+                    "line": 5,
+                    "column": 10,
+                    "index": 40
+                }
+            },
+            "leadingComments": [],
+            "trailingComments": [],
+            "body": {
+                "type": "ExpressionStatement",
+                "location": {
+                    "start": {
+                        "line": 4,
+                        "column": 3,
+                        "index": 26
+                    },
+                    "end": {
+                        "line": 5,
+                        "column": 1,
+                        "index": 31
+                    }
+                },
+                "leadingComments": [],
+                "trailingComments": [],
+                "expression": {
+                    "type": "CallExpression",
+                    "location": {
+                        "start": {
+                            "line": 4,
+                            "column": 3,
+                            "index": 26
+                        },
+                        "end": {
+                            "line": 4,
+                            "column": 6,
+                            "index": 29
+                        }
+                    },
+                    "leadingComments": [],
+                    "trailingComments": [],
+                    "optional": false,
+                    "callee": {
+                        "type": "Identifier",
+                        "location": {
+                            "start": {
+                                "line": 4,
+                                "column": 3,
+                                "index": 26
+                            },
+                            "end": {
+                                "line": 4,
+                                "column": 4,
+                                "index": 27
+                            }
+                        },
+                        "leadingComments": [],
+                        "trailingComments": [],
+                        "name": "d",
+                        "rawName": "d"
+                    },
+                    "arguments": []
+                }
+            },
+            "test": {
+                "type": "Identifier",
+                "location": {
+                    "start": {
+                        "line": 5,
+                        "column": 8,
+                        "index": 38
+                    },
+                    "end": {
+                        "line": 5,
+                        "column": 9,
+                        "index": 39
+                    }
+                },
+                "leadingComments": [],
+                "trailingComments": [],
+                "name": "e",
+                "rawName": "e"
+            }
+        },
+        {
+            "type": "VariableDeclaration",
+            "location": {
+                "start": {
+                    "line": 6,
+                    "column": 0,
+                    "index": 41
+                },
+                "end": {
+                    "line": 7,
+                    "column": 1,
+                    "index": 52
+                }
+            },
+            "leadingComments": [],
+            "trailingComments": [],
+            "declarations": [
+                {
+                    "type": "VariableDeclarator",
+                    "location": {
+                        "start": {
+                            "line": 6,
+                            "column": 4,
+                            "index": 45
+                        },
+                        "end": {
+                            "line": 6,
+                            "column": 9,
+                            "index": 50
+                        }
+                    },
+                    "leadingComments": [],
+                    "trailingComments": [],
+                    "id": {
+                        "type": "Identifier",
+                        "location": {
+                            "start": {
+                                "line": 6,
+                                "column": 4,
+                                "index": 45
+                            },
+                            "end": {
+                                "line": 6,
+                                "column": 5,
+                                "index": 46
+                            }
+                        },
+                        "leadingComments": [],
+                        "trailingComments": [],
+                        "name": "f",
+                        "rawName": "f"
+                    },
+                    "init": {
+                        "type": "Literal",
+                        "location": {
+                            "start": {
+                                "line": 6,
+                                "column": 8,
+                                "index": 49
+                            },
+                            "end": {
+                                "line": 6,
+                                "column": 9,
+                                "index": 50
+                            }
+                        },
+                        "leadingComments": [],
+                        "trailingComments": [],
+                        "value": 1,
+                        "raw": "1",
+                        "format": "decimal"
+                    }
+                }
+            ],
+            "kind": "var"
+        }
+    ],
+    "sourceType": "script"
+}

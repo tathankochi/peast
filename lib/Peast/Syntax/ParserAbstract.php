@@ -316,17 +316,14 @@ abstract class ParserAbstract
     {
         //The end of statement is reached when it is followed by line
         //terminators, end of source, "}" or ";". In the last case the token
-        //must be consumed
-        if (!$this->scanner->noLineTerminators()) {
+        //must be consumed, even if it's on another line
+        if ($this->scanner->consume(";") ||
+            !$this->scanner->noLineTerminators()) {
             return true;
-        } else {
-            if ($this->scanner->consume(";")) {
-                return true;
-            }
-            $token = $this->scanner->getToken();
-            if (!$token || $token->value === "}") {
-                return true;
-            }
+        }
+        $token = $this->scanner->getToken();
+        if (!$token || $token->value === "}") {
+            return true;
         }
         $this->error();
     }
