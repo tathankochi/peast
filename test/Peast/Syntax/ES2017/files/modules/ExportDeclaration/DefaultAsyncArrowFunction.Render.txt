@@ -1,0 +1,10 @@
+export default async (a) => {
+	await a;
+};
+/**************************************************/
+export default async(a)=>{await a;};
+/**************************************************/
+export default async ( a ) =>
+{
+	await a;
+};

@@ -996,13 +996,8 @@ class Parser extends ParserAbstract
     protected function parseExpressionStatement()
     {
         $lookaheadTokens = array("{", "function", "class", array("let", "["));
-        if ($this->features->asyncAwait) {
-            array_splice(
-                $lookaheadTokens, 3, 0,
-                array(array("async", true))
-            );
-        }
         if (!$this->scanner->isBefore($lookaheadTokens, true) &&
+            !($this->features->asyncAwait && $this->checkAsyncFunctionStart()) &&
             $expression = $this->isolateContext(
                 array("allowIn" => true), "parseExpression"
             )
@@ -2212,10 +2207,6 @@ class Parser extends ParserAbstract
                 }
 
             } elseif ($this->scanner->consume("default")) {
-                $lookaheadTokens = array("function", "class");
-                if ($this->features->asyncAwait) {
-                    $lookaheadTokens[] = array("async", true);
-                }
                 if (($declaration = $this->isolateContext(
                         array("allowAwait" => $this->features->topLevelAwait),
                         "parseFunctionOrGeneratorDeclaration",
@@ -2232,10 +2223,7 @@ class Parser extends ParserAbstract
                     $node->setDeclaration($declaration);
                     return $this->completeNode($node);
 
-                } elseif (!$this->scanner->isBefore(
-                        $lookaheadTokens,
-                        $this->features->asyncAwait
-                    ) &&
+                } elseif (!$this->scanner->isBefore(array("function", "class")) &&
                     ($declaration = $this->isolateContext(
                         array("allowIn" => true, "allowAwait" => $this->features->topLevelAwait),
                         "parseAssignmentExpression"

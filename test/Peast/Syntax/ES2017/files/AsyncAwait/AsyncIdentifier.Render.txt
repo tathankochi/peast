@@ -1,0 +1,16 @@
+async;
+async(a);
+async.a = 1;
+async;
+function test () {
+}
+/**************************************************/
+async;async(a);async.a=1;async;function test(){}
+/**************************************************/
+async;
+async( a );
+async.a = 1;
+async;
+function test (  )
+{
+}
