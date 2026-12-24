@@ -3381,24 +3381,10 @@ class Parser extends ParserAbstract
             unset($operators["in"]);
         }
 
-        if (!($exp = $this->parseUnaryExpression())) {
-            if (
-                !$this->features->classFieldsPrivateIn ||
-                !$this->context->allowIn
-            ) {
-                return null;
-            }
-            //Support "#private in x" syntax
-            $state = $this->scanner->getState();
-            if (
-                !($exp = $this->parsePrivateIdentifier()) ||
-                !$this->scanner->isBefore(array("in"))
-            ) {
-                if ($exp) {
-                    $this->scanner->setState($state);
-                }
-                return null;
-            }
+        if (!($exp = $this->parseUnaryExpression()) &&
+            !($exp = $this->parsePrivateIdentifierIn())
+        ) {
+            return null;
         }
 
         $list = array($exp);
@@ -3417,7 +3403,13 @@ class Parser extends ParserAbstract
                     "inside coalesce expressions"
                 );
             }
-            if (!($exp = $this->parseUnaryExpression())) {
+            //"#private in x" can be the right operand only if the operator has a
+            //lower precedence than "in"
+            if (!($exp = $this->parseUnaryExpression()) &&
+                (!isset($operators["in"]) ||
+                 $operators[$op] >= $operators["in"] ||
+                 !($exp = $this->parsePrivateIdentifierIn()))
+            ) {
                 $this->error();
             }
             $list[] = $op;
@@ -3457,6 +3449,27 @@ class Parser extends ParserAbstract
             }
         }
         return $list[0];
+    }
+
+    /**
+     * Parses the private identifier of the "#private in x" syntax
+     *
+     * @return Node\PrivateIdentifier|null
+     */
+    protected function parsePrivateIdentifierIn()
+    {
+        if (!$this->features->classFieldsPrivateIn ||
+            !$this->context->allowIn
+        ) {
+            return null;
+        }
+        $state = $this->scanner->getState();
+        $exp = $this->parsePrivateIdentifier();
+        if ($exp && !$this->scanner->isBefore(array("in"))) {
+            $this->scanner->setState($state);
+            return null;
+        }
+        return $exp;
     }
 
     /**
